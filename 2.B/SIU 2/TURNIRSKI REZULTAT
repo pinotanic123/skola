@@ -1,0 +1,39 @@
+//TURNIRSKI REZULTAT
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct Natjecatelj {
+    string ime;
+    int bodovi[2];
+};
+
+int ukupno(const Natjecatelj& n) {
+    return n.bodovi[0] + n.bodovi[1];
+}
+
+void bonus(Natjecatelj& n, int doatni) {
+    if (doatni > 0) {
+        n.bodovi[1] += doatni;
+    }
+}
+
+void ispisiNatjecatelja(const Natjecatelj& n) {
+    cout << n.ime << " Bodovi: " << n.bodovi[0] << ", " << n.bodovi[1] 
+        << " Ukupno: " << ukupno(n) << endl;
+}
+
+int main() {
+    Natjecatelj n1 = { "Luka", {40, 50, } };
+    Natjecatelj n2 = { "Luna",  {20, 70, } };
+    Natjecatelj n3 = { "Leon",  {30, 60, } };
+
+    bonus(n1, 15);
+
+    ispisiNatjecatelja(n1);
+    ispisiNatjecatelja(n2);
+    ispisiNatjecatelja(n3);
+
+    return 0;
+}
