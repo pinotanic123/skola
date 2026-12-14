@@ -1,0 +1,49 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+struct Knjiga{
+    string Naslovna;
+    int posudbe;
+};
+
+int brojNeposudjenih(const vector<Knjiga>& knjige) {
+    int broj = 0;
+    for (const auto& k : knjige)
+        if (k.posudbe == 0) ++broj;
+    return broj;
+}
+
+int ukupnoPosudbi(const vector<Knjiga>& knjige) {
+    int zbroj = 0;
+    for (const auto& k : knjige) zbroj += k.posudbe;
+    return zbroj;
+}
+
+int main() {
+    vector<Knjiga> v{
+        {"Atlas", 3},
+        {"Robot", 0},
+        {"Kod", 5}
+    };
+
+    cout << "Broj neposudjenih knjiga: "
+        << brojNeposudjenih(v) << endl;
+
+    cout << "Ukupno posudbi: "
+        << ukupnoPosudbi(v) << endl;
+
+    vector<Knjiga> prazni;
+
+    cout << "\nPrazan vektor:" << endl;
+
+    cout << "Broj neposudjenih knjiga: "
+        << brojNeposudjenih(prazni) << endl;
+
+    cout << "Ukupno posudbi: "
+        << ukupnoPosudbi(prazni) << endl;
+
+    return 0;
+}
