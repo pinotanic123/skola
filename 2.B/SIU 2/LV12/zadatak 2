@@ -1,0 +1,30 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Oprema {
+    string oznaka;
+    string naziv;
+    int ukupno;
+    int posudeno;
+};
+
+int main() {
+    Oprema o;
+
+    cin >> o.oznaka >> o.naziv
+        >> o.ukupno >> o.posudeno;
+
+    int slobodno = o.ukupno - o.posudeno;
+
+    cout << o.oznaka << " "
+        << o.naziv << " "
+        << slobodno << endl;
+
+    if (slobodno == 0) {
+        cout << "NEMA" << endl;
+    }
+
+    return 0;
+}
